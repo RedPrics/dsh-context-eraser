@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="dce_bubble_grad" x1="8" y1="7" x2="28" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5B9BFF"/>
+      <stop offset="1" stop-color="#3B5BDB"/>
+    </linearGradient>
+    <mask id="dce_cutout_mask">
+      <rect width="36" height="36" fill="#FFFFFF"/>
+      <circle cx="24.5" cy="23.5" r="7.2" fill="#000000"/>
+    </mask>
+  </defs>
+  <g mask="url(#dce_cutout_mask)">
+    <path d="M9 8.5C9 6.84315 10.3431 5.5 12 5.5H24C25.6569 5.5 27 6.84315 27 8.5V19.5C27 21.1569 25.6569 22.5 24 22.5H15.2L10.4 26.3C9.74 26.82 9 26.35 9 25.5V8.5Z" fill="url(#dce_bubble_grad)"/>
+    <path d="M13.5 11.5H22.5M13.5 15.5H19.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <circle cx="24.5" cy="23.5" r="5.5" fill="#E05252"/>
+  <path d="M22.3 21.3L26.7 25.7M26.7 21.3L22.3 25.7" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/>
+</svg>

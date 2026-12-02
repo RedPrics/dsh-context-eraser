@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Context message eraser",
+    "description": "Remove an individual prompt, assistant reply, complete turn, or everything from a chosen turn onward from model context and hide it in the Chat transcript. Use the /erase slash command, the Eraser button in the Session header utilities, or the trash action on completed assistant replies; agents can also list and delete turns in idle sessions via the context_erase tool. Original append-only session logs remain intact on disk.",
+    "detail": "docs/DETAIL.md"
+  }
+}

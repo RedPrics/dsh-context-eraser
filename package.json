@@ -1,0 +1,74 @@
+{
+  "name": "dsh-context-eraser",
+  "version": "0.1.0",
+  "description": "In-place conversation context eraser for DeepSeek Harness: remove a turn, reply, mistyped prompt, or tail history via zero-residue developer/message surface replacement.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "RedPrics",
+    "url": "https://github.com/RedPrics"
+  },
+  "homepage": "https://github.com/RedPrics/dsh-context-eraser#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RedPrics/dsh-context-eraser.git"
+  },
+  "bugs": {
+    "url": "https://github.com/RedPrics/dsh-context-eraser/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "dsh-plugin-market",
+    "context",
+    "session",
+    "delete",
+    "erase"
+  ],
+  "icon": "./icon.svg",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./client": "./src/client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "src",
+    "locale/*.json",
+    "docs",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node --check src/logic.js && node --check src/index.js && node --check src/client.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.2-rc.0 <0.3.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-commands",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-chat"
+      ]
+    }
+  }
+}

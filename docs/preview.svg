@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none">
+  <defs>
+    <linearGradient id="dce_prev_bg" x1="40" y1="32" x2="600" y2="268" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4C78E8" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#3B5BDB" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect x="32" y="28" width="576" height="244" rx="16" fill="url(#dce_prev_bg)" stroke="#6B7A99" stroke-opacity="0.28" stroke-width="1.5"/>
+  <!-- Turn 1: Kept user bubble + assistant reply -->
+  <rect x="290" y="52" width="286" height="34" rx="10" fill="#4C78E8" fill-opacity="0.22" stroke="#4C78E8" stroke-opacity="0.45"/>
+  <rect x="308" y="65" width="190" height="8" rx="4" fill="#4C78E8" fill-opacity="0.75"/>
+  <rect x="64" y="98" width="330" height="44" rx="10" fill="#6B7A99" fill-opacity="0.14" stroke="#6B7A99" stroke-opacity="0.25"/>
+  <rect x="82" y="111" width="260" height="7" rx="3.5" fill="#6B7A99" fill-opacity="0.55"/>
+  <rect x="82" y="125" width="195" height="7" rx="3.5" fill="#6B7A99" fill-opacity="0.4"/>
+  <!-- Turn 2: Erased wrong prompt + reply (dashed + crossed out) -->
+  <rect x="260" y="158" width="316" height="40" rx="10" fill="#E05252" fill-opacity="0.1" stroke="#E05252" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="280" y="174" width="210" height="8" rx="4" fill="#E05252" fill-opacity="0.45"/>
+  <line x1="274" y1="178" x2="498" y2="178" stroke="#E05252" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="552" cy="178" r="11" fill="#E05252"/>
+  <path d="M548 174L556 182M556 174L548 182" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <!-- Turn 3: Clean continuation -->
+  <rect x="310" y="214" width="266" height="34" rx="10" fill="#2EA06B" fill-opacity="0.2" stroke="#2EA06B" stroke-opacity="0.5"/>
+  <rect x="328" y="227" width="180" height="8" rx="4" fill="#2EA06B" fill-opacity="0.8"/>
+  <circle cx="552" cy="231" r="9" fill="#2EA06B"/>
+  <path d="M547.8 231.2L550.8 234.2L556.5 228" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
