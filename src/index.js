@@ -157,11 +157,7 @@ async function flushSessionDurability(ctx, session) {
   const sessions = ctx.get('sessions')
   if (sessions && typeof sessions.flush === 'function') {
     try {
-      await Promise.race([
-        sessions.flush(session),
-        new Promise((resolve) => setTimeout(resolve, 5000)),
-      ])
-      return true
+      return await sessions.flush(session) !== false
     } catch {
       return false
     }
@@ -240,6 +236,14 @@ export async function executeSessionErase(ctx, params) {
     }
   }
 
+  // Do not add another replacement to a session whose existing events cannot be saved.
+  if (!await flushSessionDurability(ctx, session)) {
+    throw new EraseError('unsaved-history', 'Existing session events could not be saved. No erase was committed.', 409)
+  }
+  events = session.snapshotEvents()
+  if (inspectBusyState(events).busy) {
+    throw new EraseError('turn-running', 'Session became busy; try again once idle.', 409)
+  }
   const surfaceNodes = Array.isArray(session.surface?.nodes)
     ? [...session.surface.nodes]
     : foldSurface(events).nodes
@@ -266,22 +270,18 @@ export async function executeSessionErase(ctx, params) {
     ...(plan.turn !== null ? { turn: plan.turn } : {}),
   }
 
-  // Empty `developer/message` (`content: []`) derives to `null` in `deriveEventMessage()`.
-  // Unlike a zero-width-space `user/message`, nothing is emitted onto the wire,
-  // avoiding consecutive user-role turns that break OpenAI-to-Gemini proxies.
+  // V4 only permits developer/message inside its matching open step.
+  // A user/message replacement can be committed between turns. Keep its text
+  // nonempty for providers that reject empty user messages.
   let appended
   try {
     appended = session.append(
-      'developer/message',
+      'user/message',
       {
-        turn: typeof plan.turn === 'number' && plan.turn >= 0 ? plan.turn : 0,
-        step: 0,
-        message: {
-          id: randomUUID(),
-          role: 'developer',
-          content: [],
-          source: carrierSource,
-        },
+        id: randomUUID(),
+        role: 'user',
+        content: [{ type: 'text', text: '\u200b' }],
+        source: carrierSource,
       },
       {
         surfaceOp: {

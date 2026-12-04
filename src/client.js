@@ -44,6 +44,7 @@ window.__ModuleLoader__.load({
       'dialog.busyWarn': '当前回合正在运行，确认擦除将先自动停止当前生成。',
       'dialog.hiddenStat': '已擦除隐藏 {count} 个上下文节点',
       'dialog.error': '操作失败：{message}',
+      'dialog.unsaved': '擦除已进入内存，但未确认写入磁盘。请勿重复操作；重开 DSH 后检查该会话。',
       'confirm.title': '确认擦除对话记录',
     }
 
@@ -80,6 +81,7 @@ window.__ModuleLoader__.load({
       'dialog.busyWarn': 'A turn is currently running; confirming will stop it first.',
       'dialog.hiddenStat': '{count} context node(s) currently erased',
       'dialog.error': 'Erase failed: {message}',
+      'dialog.unsaved': 'The erase was applied in memory but not confirmed on disk. Do not retry; restart DSH and check the session.',
       'confirm.title': 'Confirm context erase',
     }
 
@@ -501,6 +503,10 @@ window.__ModuleLoader__.load({
             this.applyServerState(body.value.state)
           } else {
             await this.refresh(true)
+          }
+          if (body.value?.flushed !== true) {
+            this.patch({ submitting: false, confirmRequest: null, error: tr(undefined, 'dialog.unsaved') })
+            return
           }
           this.patch({ submitting: false, modalOpen: false, confirmRequest: null, error: null })
           if (shouldRefill && refillText) {

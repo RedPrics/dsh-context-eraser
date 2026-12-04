@@ -10,10 +10,8 @@
 
 DeepSeek Harness stores conversations as an append-only event log. While `/compact` summarizes older history, it cannot cleanly excise a single bad prompt or derailed turn in the middle of a session.
 
-Several early community plugins work around provider validation by replacing deleted spans with a `user/message` containing a zero-width space (`"\u200b"`). On OpenAI-compatible proxy gateways (especially routes bridging to Gemini or Claude), consecutive `user` turns with invisible text frequently confuse turn merging and cause the model to lose track of prior context.
-
-`dsh-context-eraser` uses DSH `0.2.2+`'s native empty `developer/message` (`content: []`) as the `surfaceOp: { op: 'replace', startSeq, endSeq }` carrier:
-- **Zero wire residue**: DSH's `deriveEventMessage()` evaluates an empty `developer/message` to `null`. No blank user turn and no zero-width characters are ever sent to any LLM provider or proxy, keeping `user ↔ assistant` alternation intact.
+The plugin replaces messages on the active surface without rewriting the session log.
+- **V4 log compatibility**: The replacement is a `user/message` committed between turns. It holds a single zero-width space, which may be sent to the provider in place of the erased content. The older `developer/message` carrier fails V4 step validation. If an old erase caused `developer/message step must be positive`, fully restart DSH and reopen the original session; unpersisted erases do not survive a restart.
 - **Balanced tool-call cuts**: Automatically expands replacement boundaries when needed so `tool-call` and `tool/result` pairs are never split.
 - **Non-destructive log**: Appends canonical surface replacement events without rewriting `.jsonl.zstd` files on disk. Hidden rows stay hidden across reloads and restarts.
 

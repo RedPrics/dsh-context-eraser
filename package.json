@@ -1,7 +1,7 @@
 {
   "name": "dsh-context-eraser",
-  "version": "0.1.0",
-  "description": "In-place conversation context eraser for DeepSeek Harness: remove a turn, reply, mistyped prompt, or tail history via zero-residue developer/message surface replacement.",
+  "version": "0.1.1",
+  "description": "Remove selected messages or turns from DeepSeek Harness model context without rewriting the session log.",
   "type": "module",
   "license": "MIT",
   "author": {

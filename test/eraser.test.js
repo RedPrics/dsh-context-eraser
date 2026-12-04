@@ -177,7 +177,7 @@ test('plans turn, reply, message, and from-here ranges while protecting system h
   )
 })
 
-test('executes erase using an empty developer/message carrier and updates ledger', async () => {
+test('executes erase using a between-turn user replacement and updates ledger', async () => {
   const log = sampleEvents()
   const surfaceNodes = [...foldSurface(log).nodes]
 
@@ -192,10 +192,10 @@ test('executes erase using an empty developer/message carrier and updates ledger
       return [...log]
     },
     append(type, data, opts) {
-      assert.equal(type, 'developer/message')
-      assert.equal(data.message.role, 'developer')
-      assert.deepEqual(data.message.content, [])
-      assert.equal(data.message.source.kind, SOURCE_KIND)
+      assert.equal(type, 'user/message')
+      assert.equal(data.role, 'user')
+      assert.deepEqual(data.content, [{ type: 'text', text: '\u200b' }])
+      assert.equal(data.source.kind, SOURCE_KIND)
       const seq = log.length
       const ev = { seq, time: Date.now(), type, data, ...opts }
       log.push(ev)
@@ -217,6 +217,16 @@ test('executes erase using an empty developer/message carrier and updates ledger
       return undefined
     },
   }
+
+  const unsafeCtx = { get: key => key === 'sessions' ? {
+    get: () => session,
+    flush: async () => { throw new Error('developer/message step must be positive') },
+  } : undefined }
+  const originalLength = log.length
+  await assert.rejects(executeSessionErase(unsafeCtx, {
+    sessionId: session.id, mode: 'turn', turn: 2,
+  }), { code: 'unsaved-history' })
+  assert.equal(log.length, originalLength, 'A failed preflight must not append a replacement')
 
   const before = await getSessionEraseState(ctx, session.id)
   assert.equal(before.turns.length, 3)

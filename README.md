@@ -10,10 +10,8 @@
 
 DSH 的会话存储是只追加（append-only）的事件日志：一旦某句话打错字、贴错内容或模型某轮跑偏，这段记录就会一直留在上下文里带歪后续回答。官方自带的 `/compact` 只能做摘要压缩，无法把某轮错误记录彻底摘除。
 
-另外，部分早期社区删除插件采用“写入零宽空格 `user/message`（`"\u200b"`）”作为替换占位符——在对接第三方 OpenAI 兼容网关（尤其是转发到 Gemini / Claude 的中转站）时，连续两条 `user` 消息加上零宽空白极易触发网关消息合并异常，导致模型后续“失忆”。
-
-`dsh-context-eraser` 直接使用 DSH `0.2.2+` 原生支持的空 `developer/message`（`content: []`）作为 `surfaceOp: replace` 载体：
-- **对模型真正零残留**：DSH 核心 `deriveEventMessage()` 对空 `developer/message` 原生返回 `null`，发往任何上游 API 或中转站的请求数组里**不产生任何空白占位消息或零宽字符**，严格保持 `user ↔ assistant` 交替。
+插件通过 `surfaceOp: replace` 切换活跃上下文，不物理删除会话日志。
+- **兼容 V4 会话格式**：擦除在轮次之间写入 `user/message` 替换记录。记录只包含一个零宽空格，部分模型线路可能收到这个占位字符，但不会收到被替换的原文。旧版的 `developer/message` 载体不符合 V4 的步骤校验。若旧版擦除后出现 `developer/message step must be positive`，请先完全退出并重开 DSH，再打开原会话；未持久化的擦除不会保留。
 - **工具调用配对保护**：自动计算表面切点平衡（`tool-call` / `tool/result` 成对闭合），绝不会删出一半悬空的工具结果导致 `400` 报错。
 - **不破坏原始日志**：只追加替换事件，不改写磁盘上的 `.jsonl.zstd` 原始记录，重启或刷新页面后界面依然保持隐藏。
 
